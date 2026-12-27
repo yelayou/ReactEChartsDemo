@@ -13,9 +13,9 @@ export const BAR_SERIES = [
 const TARGET = "Target range";
 const FORECAST = "Forecast";
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export function buildOption(client: ClientSummary, t: Tokens, narrow: boolean): ChartOption {
+export function buildOption(client: ClientSummary, t: Tokens, narrow: boolean, selected: number): ChartOption {
   const { summary, fxCurrency } = client;
   const months = summary.map((m) => m.month);
 
@@ -118,9 +118,20 @@ export function buildOption(client: ClientSummary, t: Tokens, narrow: boolean): 
     xAxis: {
       type: "category",
       data: months,
-      axisLabel: { formatter: (v: string) => shortMonth(v), color: t.textMuted, hideOverlap: true },
+      axisLabel: {
+        formatter: (v: string) => (v === months[selected] ? `{sel|${shortMonth(v)}}` : shortMonth(v)),
+        color: t.textMuted,
+        hideOverlap: true,
+        rich: { sel: { color: t.text, fontWeight: 600 } },
+      },
       axisLine: { lineStyle: { color: t.axis } },
       axisTick: { show: false },
+      // Shade the month picked for the cover-mix donut: one colour per category band.
+      splitArea: {
+        show: true,
+        interval: 0,
+        areaStyle: { color: months.map((_, i) => (i === selected ? t.band : "rgba(0,0,0,0)")) },
+      },
     },
     yAxis: {
       type: "value",

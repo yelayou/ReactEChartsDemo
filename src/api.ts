@@ -41,3 +41,14 @@ export function targetStatus(m: MonthlySummary): TargetStatus {
   if (c > m.targetMaxAmount) return "above";
   return "in";
 }
+
+/** Daily closing rates per currency pair, e.g. { "USD/CAD": [["2026-01-02", 1.3644], ...] } */
+export type RateSeries = Record<string, [date: string, rate: number][]>;
+
+export async function fetchRates(signal?: AbortSignal): Promise<RateSeries> {
+  const res = await fetch(`${import.meta.env.BASE_URL}data/rates.json`, { signal });
+  if (!res.ok) throw new Error(`Couldn't load rates (HTTP ${res.status})`);
+  return (await res.json()) as RateSeries;
+}
+
+export const pairOf = (c: ClientSummary) => `${c.fxCurrency}/${c.settlementCurrency}`;
