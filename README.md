@@ -1,11 +1,11 @@
-# Position Summary Dashboard
+# FX Position Dashboard
 
 An FX position dashboard built with **React**, **TypeScript** and **Apache ECharts**.
 It charts each client's monthly cover (guaranteed and contingent amounts, plus leverage)
 against their forecast exposure and target range, flags months that fall outside it,
 breaks any month down in a donut, and shows the currency pair's daily rate with zoom.
 
-**Live demo:** https://yelayou.github.io/ReactEChartsDemo/
+**Live demo:** https://yelayou.github.io/fx-position-dashboard/
 
 ![Position summary dashboard in light mode](docs/screenshot.png)
 
@@ -41,8 +41,8 @@ breaks any month down in a donut, and shows the currency pair's daily rate with 
 ## Run it
 
 ```bash
-git clone https://github.com/yelayou/ReactEChartsDemo.git
-cd ReactEChartsDemo
+git clone https://github.com/yelayou/fx-position-dashboard.git
+cd fx-position-dashboard
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check + production build in dist/
