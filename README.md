@@ -28,7 +28,7 @@ breaks any month down in a donut, and shows the currency pair's daily rate with 
 - Export to CSV (named like `ABCGoodsLtd_USD-CAD_2027-01_to_2027-12.csv`) and save as PNG
 - Light and dark mode: follows the OS until you pick one, then remembers it
 - Responsive down to phone width; the table scrolls sideways with the month column pinned
-- Colour palette checked for colour-blind separation in both modes
+- Teal and slate palette ([Color Hunt](https://colorhunt.co/palette/393e4600adb5aad8d3eeeeee)): guaranteed cover in teal, contingent in slate, leverage in the lighter shade of each; neighbouring colours checked for colour-blind separation in both modes
 
 ## Tech
 
