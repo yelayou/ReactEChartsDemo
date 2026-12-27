@@ -11,7 +11,7 @@ const axisFmt = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UT
 
 /** Daily rate line with zoom (wheel/pinch + slider), high/low markers and an average line. */
 export function fxRateOption(pair: string, data: [string, number][], t: Tokens, narrow: boolean): ChartOption {
-  const color = t.series[0];
+  const color = t.accent;
   const fmt = (v: number) => v.toFixed(4);
   return {
     backgroundColor: "transparent",
