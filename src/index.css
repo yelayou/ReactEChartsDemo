@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --page: #f6f6f6;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #666666;
+  --border: rgba(11, 11, 11, 0.1);
+  --hover: rgba(11, 11, 11, 0.05);
+  --flag-bg: #fdecec;
+  --flag-text: #a12626;
+  --warn-bg: #fdf3dc;
+  --warn-text: #8a5a00;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --border: rgba(255, 255, 255, 0.1);
+    --hover: rgba(255, 255, 255, 0.06);
+    --flag-bg: #3a1616;
+    --flag-text: #f3a5a5;
+    --warn-bg: #33270d;
+    --warn-text: #f2c66d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --text: #efefef;
+  --muted: #9c9c9c;
+  --border: rgba(255, 255, 255, 0.1);
+  --hover: rgba(255, 255, 255, 0.06);
+  --flag-bg: #3a1616;
+  --flag-text: #f3a5a5;
+  --warn-bg: #33270d;
+  --warn-text: #f2c66d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 8px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 650; letter-spacing: -0.02em; }
+h2 { font-size: 17px; font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.status { padding: 32px; text-align: center; color: var(--muted); display: grid; gap: 12px; justify-items: center; }
+
+button {
+  cursor: pointer; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--surface);
+}
+button:hover { background: var(--hover); }
+.ghost { background: transparent; }
+
+.controls label { display: inline-flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
+select {
+  min-width: 280px; max-width: 100%; padding: 9px 12px; border-radius: 8px; font-size: 14px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+
+.stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stat { padding: 16px 18px; }
+.stat dt { font-size: 13px; color: var(--muted); }
+.stat dd { margin: 6px 0 4px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.stat p { font-size: 12px; color: var(--muted); }
+
+.chart-card { padding: 20px; }
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.chart { height: 420px; width: 100%; }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; border-top: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+th:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+tbody th { font-weight: 500; }
+.strong { font-weight: 600; }
+.flag { margin-left: 8px; font-size: 11px; font-weight: 500; padding: 2px 6px; border-radius: 999px; background: var(--flag-bg); color: var(--flag-text); }
+.flag.above { background: var(--warn-bg); color: var(--warn-text); }
+
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 12px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .page { padding: 20px 14px 32px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat dd { font-size: 20px; }
+  .chart-card { padding: 16px 12px; }
+  .chart { height: 380px; }
+  select { min-width: 0; width: 100%; }
+  .controls label { display: flex; }
+}
+
+/* Keep the month visible while the table scrolls sideways on small screens. */
+tbody th, thead th:first-child { position: sticky; left: 0; background: var(--surface); }
