@@ -116,7 +116,7 @@ export default function App() {
       <footer>
         Sample data for fictional clients. Built by{" "}
         <a href="https://www.yelayou.co">Yelayou Endale</a> ·{" "}
-        <a href="https://github.com/yelayou/ReactEChartsDemo">Source on GitHub</a>
+        <a href="https://github.com/yelayou/fx-position-dashboard">Source on GitHub</a>
       </footer>
     </div>
   );
