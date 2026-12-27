@@ -1,17 +1,28 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { covered, fetchClients, targetStatus, type ClientSummary } from "./api";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { covered, fetchClients, fetchRates, pairOf, targetStatus, type ClientSummary, type RateSeries } from "./api";
 import { buildOption } from "./chartOption";
 import { download, downloadCsv } from "./csv";
+import CoverMix from "./CoverMix";
 import DataTable from "./DataTable";
 import { money, shortMonth } from "./format";
-import { tokens } from "./theme";
+import Tabs from "./Tabs";
+import { tokens, type Mode } from "./theme";
 import { useEChart } from "./useEChart";
 import { useTheme } from "./useTheme";
 
 type Load =
   | { state: "loading" }
   | { state: "error"; message: string }
-  | { state: "ready"; clients: ClientSummary[] };
+  | { state: "ready"; clients: ClientSummary[]; rates: RateSeries };
+
+// The FX tab (and the ECharts zoom/marker modules it needs) loads on first open.
+const FxRate = lazy(() => import("./FxRate"));
+
+type View = "positions" | "fx";
+const VIEWS = [
+  { key: "positions" as const, label: "Positions" },
+  { key: "fx" as const, label: "FX rate" },
+];
 
 export default function App() {
   const { mode, toggle } = useTheme();
@@ -19,13 +30,15 @@ export default function App() {
   const [clientId, setClientId] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [view, setView] = useState<View>("positions");
+  const [month, setMonth] = useState(0);
 
   useEffect(() => {
     const ac = new AbortController();
     setLoad({ state: "loading" });
-    fetchClients(ac.signal)
-      .then((clients) => {
-        setLoad({ state: "ready", clients });
+    Promise.all([fetchClients(ac.signal), fetchRates(ac.signal)])
+      .then(([clients, rates]) => {
+        setLoad({ state: "ready", clients, rates });
         setClientId((id) => id ?? clients[0]?.clientId ?? null);
       })
       .catch((e: unknown) => {
@@ -71,8 +84,32 @@ export default function App() {
               </select>
             </label>
           </div>
-          <Stats client={client} />
-          <ChartCard client={client} mode={mode} showTable={showTable} onToggleTable={() => setShowTable((v) => !v)} />
+          <Tabs tabs={VIEWS} active={view} onChange={setView} idPrefix="view" />
+          {view === "positions" && (
+            <div role="tabpanel" id="view-panel-positions" aria-labelledby="view-tab-positions" className="stack">
+              <Stats client={client} />
+              <ChartCard
+                client={client}
+                mode={mode}
+                selected={month}
+                onSelect={setMonth}
+                showTable={showTable}
+                onToggleTable={() => setShowTable((v) => !v)}
+              />
+              <CoverMix client={client} selected={month} onSelect={setMonth} mode={mode} />
+            </div>
+          )}
+          {view === "fx" && (
+            <div role="tabpanel" id="view-panel-fx" aria-labelledby="view-tab-fx" className="stack">
+              {load.rates[pairOf(client)] ? (
+                <Suspense fallback={<div className="card status" role="status">Loading chart…</div>}>
+                  <FxRate pair={pairOf(client)} data={load.rates[pairOf(client)]} mode={mode} />
+                </Suspense>
+              ) : (
+                <div className="card status">No rate data for {pairOf(client)}.</div>
+              )}
+            </div>
+          )}
         </>
       )}
 
@@ -116,13 +153,34 @@ function Stats({ client }: { client: ClientSummary }) {
 }
 
 function ChartCard({
-  client, mode, showTable, onToggleTable,
-}: { client: ClientSummary; mode: "light" | "dark"; showTable: boolean; onToggleTable: () => void }) {
+  client, mode, selected, onSelect, showTable, onToggleTable,
+}: {
+  client: ClientSummary;
+  mode: Mode;
+  selected: number;
+  onSelect: (i: number) => void;
+  showTable: boolean;
+  onToggleTable: () => void;
+}) {
   const t = tokens[mode];
   // Width drives the layout; the option only depends on whether we're narrow.
   const [narrow, setNarrow] = useState(false);
-  const option = useMemo(() => buildOption(client, t, narrow), [client, t, narrow]);
-  const { elRef, chartRef, width } = useEChart(option);
+  const option = useMemo(() => buildOption(client, t, narrow, selected), [client, t, narrow, selected]);
+  // Ref so the click handler (attached once) always sees the current client and callback.
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = (i: number) => onSelect(Math.min(Math.max(i, 0), client.summary.length - 1));
+  // Clicking anywhere in a month's column (not just on a bar) picks that month.
+  const { elRef, chartRef, width } = useEChart(option, (chart) => {
+    const zr = chart.getZr();
+    const onClick = (e: { offsetX: number; offsetY: number }) => {
+      const point = [e.offsetX, e.offsetY];
+      if (!chart.containPixel("grid", point)) return;
+      const [index] = chart.convertFromPixel({ xAxisIndex: 0, yAxisIndex: 0 }, point) as number[];
+      if (Number.isFinite(index)) onSelectRef.current(Math.round(index));
+    };
+    zr.on("click", onClick);
+    return () => zr.off("click", onClick);
+  });
   useEffect(() => {
     if (width) setNarrow(width < 560);
   }, [width]);
@@ -157,7 +215,7 @@ function ChartCard({
           <button className="ghost" onClick={savePng}>Save PNG</button>
         </div>
       </div>
-      <div ref={elRef} className="chart" role="img" aria-label={label} />
+      <div ref={elRef} className="chart clickable" role="img" aria-label={label} />
       {showTable && (
         <div id="data-table">
           <DataTable client={client} />
