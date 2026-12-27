@@ -1,21 +1,16 @@
-// api.ts
 export interface MonthlySummary {
-  monthNumber: number;
-  monthName: string;
+  /** ISO month, e.g. "2027-01" */
+  month: string;
+  forecastAmount: number;
   guaranteedAmount: number;
   guaranteedLeverage: number;
   contingentAmount: number;
   contingentLeverage: number;
-  forecastAmount: number;
-  totalForecastAmount: number;
-  targetMaxPercent: number;
-  targetMinPercent: number;
-  targetMaxAmount: number;
   targetMinAmount: number;
-  topUpMaxAmount: number;
+  targetMaxAmount: number;
 }
 
-export interface FxClientSummary {
+export interface ClientSummary {
   clientId: number;
   clientName: string;
   fxCurrency: string;
@@ -24,17 +19,25 @@ export interface FxClientSummary {
   summary: MonthlySummary[];
 }
 
-// API call function
-export const fetchClientSummary = async (): Promise<FxClientSummary> => {
-  const url = "https://api.jsonbin.io/v3/qs/6859562d8960c979a5afc5b8";
+/** Everything that counts toward cover in a month. */
+export const covered = (m: MonthlySummary) =>
+  m.guaranteedAmount + m.guaranteedLeverage + m.contingentAmount + m.contingentLeverage;
 
-  const response = await fetch(url);
+// Sample data for fictional clients, served as a static file next to the app.
+const DATA_URL = `${import.meta.env.BASE_URL}data/clients.json`;
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch FX client summary");
-  }
+export async function fetchClients(signal?: AbortSignal): Promise<ClientSummary[]> {
+  const res = await fetch(DATA_URL, { signal });
+  if (!res.ok) throw new Error(`Couldn't load data (HTTP ${res.status})`);
+  return (await res.json()) as ClientSummary[];
+}
 
-  const json = await response.json();
+export type TargetStatus = "below" | "above" | "in";
 
-  return json.record as FxClientSummary;
-};
+/** Where a month's cover sits against its target range. */
+export function targetStatus(m: MonthlySummary): TargetStatus {
+  const c = covered(m);
+  if (c < m.targetMinAmount) return "below";
+  if (c > m.targetMaxAmount) return "above";
+  return "in";
+}
