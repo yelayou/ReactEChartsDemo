@@ -1,0 +1,389 @@
+[
+  {
+    "clientId": 101,
+    "clientName": "ABC Goods Ltd.",
+    "fxCurrency": "USD",
+    "settlementCurrency": "CAD",
+    "fxDirection": "Buy",
+    "summary": [
+      {
+        "month": "2027-01",
+        "forecastAmount": 2800000,
+        "guaranteedAmount": 1325000,
+        "guaranteedLeverage": 675000,
+        "contingentAmount": 425000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 1700000,
+        "targetMaxAmount": 2800000
+      },
+      {
+        "month": "2027-02",
+        "forecastAmount": 3100000,
+        "guaranteedAmount": 1275000,
+        "guaranteedLeverage": 650000,
+        "contingentAmount": 575000,
+        "contingentLeverage": 175000,
+        "targetMinAmount": 1700000,
+        "targetMaxAmount": 2950000
+      },
+      {
+        "month": "2027-03",
+        "forecastAmount": 3350000,
+        "guaranteedAmount": 1275000,
+        "guaranteedLeverage": 650000,
+        "contingentAmount": 725000,
+        "contingentLeverage": 225000,
+        "targetMinAmount": 1700000,
+        "targetMaxAmount": 3000000
+      },
+      {
+        "month": "2027-04",
+        "forecastAmount": 3450000,
+        "guaranteedAmount": 1175000,
+        "guaranteedLeverage": 600000,
+        "contingentAmount": 700000,
+        "contingentLeverage": 200000,
+        "targetMinAmount": 1550000,
+        "targetMaxAmount": 2950000
+      },
+      {
+        "month": "2027-05",
+        "forecastAmount": 3500000,
+        "guaranteedAmount": 950000,
+        "guaranteedLeverage": 475000,
+        "contingentAmount": 575000,
+        "contingentLeverage": 175000,
+        "targetMinAmount": 1400000,
+        "targetMaxAmount": 2800000
+      },
+      {
+        "month": "2027-06",
+        "forecastAmount": 3300000,
+        "guaranteedAmount": 900000,
+        "guaranteedLeverage": 450000,
+        "contingentAmount": 375000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 1150000,
+        "targetMaxAmount": 2500000
+      },
+      {
+        "month": "2027-07",
+        "forecastAmount": 3050000,
+        "guaranteedAmount": 675000,
+        "guaranteedLeverage": 175000,
+        "contingentAmount": 725000,
+        "contingentLeverage": 225000,
+        "targetMinAmount": 900000,
+        "targetMaxAmount": 2150000
+      },
+      {
+        "month": "2027-08",
+        "forecastAmount": 2900000,
+        "guaranteedAmount": 500000,
+        "guaranteedLeverage": 125000,
+        "contingentAmount": 525000,
+        "contingentLeverage": 150000,
+        "targetMinAmount": 700000,
+        "targetMaxAmount": 1900000
+      },
+      {
+        "month": "2027-09",
+        "forecastAmount": 2750000,
+        "guaranteedAmount": 475000,
+        "guaranteedLeverage": 125000,
+        "contingentAmount": 550000,
+        "contingentLeverage": 175000,
+        "targetMinAmount": 550000,
+        "targetMaxAmount": 1650000
+      },
+      {
+        "month": "2027-10",
+        "forecastAmount": 2600000,
+        "guaranteedAmount": 375000,
+        "guaranteedLeverage": 100000,
+        "contingentAmount": 625000,
+        "contingentLeverage": 200000,
+        "targetMinAmount": 400000,
+        "targetMaxAmount": 1450000
+      },
+      {
+        "month": "2027-11",
+        "forecastAmount": 2550000,
+        "guaranteedAmount": 225000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 575000,
+        "contingentLeverage": 175000,
+        "targetMinAmount": 250000,
+        "targetMaxAmount": 1300000
+      },
+      {
+        "month": "2027-12",
+        "forecastAmount": 2700000,
+        "guaranteedAmount": 150000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 400000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 250000,
+        "targetMaxAmount": 1200000
+      }
+    ]
+  },
+  {
+    "clientId": 102,
+    "clientName": "Harbourfront Foods Inc.",
+    "fxCurrency": "EUR",
+    "settlementCurrency": "CAD",
+    "fxDirection": "Buy",
+    "summary": [
+      {
+        "month": "2027-01",
+        "forecastAmount": 1800000,
+        "guaranteedAmount": 925000,
+        "guaranteedLeverage": 475000,
+        "contingentAmount": 425000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 1100000,
+        "targetMaxAmount": 1800000
+      },
+      {
+        "month": "2027-02",
+        "forecastAmount": 2100000,
+        "guaranteedAmount": 1150000,
+        "guaranteedLeverage": 575000,
+        "contingentAmount": 500000,
+        "contingentLeverage": 150000,
+        "targetMinAmount": 1150000,
+        "targetMaxAmount": 2000000
+      },
+      {
+        "month": "2027-03",
+        "forecastAmount": 2150000,
+        "guaranteedAmount": 925000,
+        "guaranteedLeverage": 475000,
+        "contingentAmount": 400000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 1100000,
+        "targetMaxAmount": 1950000
+      },
+      {
+        "month": "2027-04",
+        "forecastAmount": 2350000,
+        "guaranteedAmount": 975000,
+        "guaranteedLeverage": 500000,
+        "contingentAmount": 325000,
+        "contingentLeverage": 100000,
+        "targetMinAmount": 1050000,
+        "targetMaxAmount": 2000000
+      },
+      {
+        "month": "2027-05",
+        "forecastAmount": 2350000,
+        "guaranteedAmount": 775000,
+        "guaranteedLeverage": 400000,
+        "contingentAmount": 375000,
+        "contingentLeverage": 125000,
+        "targetMinAmount": 950000,
+        "targetMaxAmount": 1900000
+      },
+      {
+        "month": "2027-06",
+        "forecastAmount": 2050000,
+        "guaranteedAmount": 725000,
+        "guaranteedLeverage": 375000,
+        "contingentAmount": 500000,
+        "contingentLeverage": 150000,
+        "targetMinAmount": 700000,
+        "targetMaxAmount": 1550000
+      },
+      {
+        "month": "2027-07",
+        "forecastAmount": 1800000,
+        "guaranteedAmount": 475000,
+        "guaranteedLeverage": 125000,
+        "contingentAmount": 300000,
+        "contingentLeverage": 100000,
+        "targetMinAmount": 550000,
+        "targetMaxAmount": 1250000
+      },
+      {
+        "month": "2027-08",
+        "forecastAmount": 1500000,
+        "guaranteedAmount": 375000,
+        "guaranteedLeverage": 100000,
+        "contingentAmount": 250000,
+        "contingentLeverage": 75000,
+        "targetMinAmount": 350000,
+        "targetMaxAmount": 950000
+      },
+      {
+        "month": "2027-09",
+        "forecastAmount": 1300000,
+        "guaranteedAmount": 275000,
+        "guaranteedLeverage": 75000,
+        "contingentAmount": 250000,
+        "contingentLeverage": 75000,
+        "targetMinAmount": 250000,
+        "targetMaxAmount": 800000
+      },
+      {
+        "month": "2027-10",
+        "forecastAmount": 1200000,
+        "guaranteedAmount": 225000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 200000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 200000,
+        "targetMaxAmount": 650000
+      },
+      {
+        "month": "2027-11",
+        "forecastAmount": 1400000,
+        "guaranteedAmount": 175000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 275000,
+        "contingentLeverage": 75000,
+        "targetMinAmount": 150000,
+        "targetMaxAmount": 700000
+      },
+      {
+        "month": "2027-12",
+        "forecastAmount": 1550000,
+        "guaranteedAmount": 125000,
+        "guaranteedLeverage": 25000,
+        "contingentAmount": 325000,
+        "contingentLeverage": 100000,
+        "targetMinAmount": 150000,
+        "targetMaxAmount": 700000
+      }
+    ]
+  },
+  {
+    "clientId": 103,
+    "clientName": "Lakeview Outfitters Co.",
+    "fxCurrency": "GBP",
+    "settlementCurrency": "USD",
+    "fxDirection": "Buy",
+    "summary": [
+      {
+        "month": "2027-01",
+        "forecastAmount": 950000,
+        "guaranteedAmount": 100000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 200000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 550000,
+        "targetMaxAmount": 950000
+      },
+      {
+        "month": "2027-02",
+        "forecastAmount": 1050000,
+        "guaranteedAmount": 100000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 175000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 600000,
+        "targetMaxAmount": 1000000
+      },
+      {
+        "month": "2027-03",
+        "forecastAmount": 1200000,
+        "guaranteedAmount": 100000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 275000,
+        "contingentLeverage": 75000,
+        "targetMinAmount": 600000,
+        "targetMaxAmount": 1100000
+      },
+      {
+        "month": "2027-04",
+        "forecastAmount": 1300000,
+        "guaranteedAmount": 100000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 300000,
+        "contingentLeverage": 100000,
+        "targetMinAmount": 600000,
+        "targetMaxAmount": 1100000
+      },
+      {
+        "month": "2027-05",
+        "forecastAmount": 1150000,
+        "guaranteedAmount": 75000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 150000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 450000,
+        "targetMaxAmount": 900000
+      },
+      {
+        "month": "2027-06",
+        "forecastAmount": 1050000,
+        "guaranteedAmount": 75000,
+        "guaranteedLeverage": 50000,
+        "contingentAmount": 150000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 350000,
+        "targetMaxAmount": 800000
+      },
+      {
+        "month": "2027-07",
+        "forecastAmount": 900000,
+        "guaranteedAmount": 50000,
+        "guaranteedLeverage": 25000,
+        "contingentAmount": 150000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 250000,
+        "targetMaxAmount": 650000
+      },
+      {
+        "month": "2027-08",
+        "forecastAmount": 750000,
+        "guaranteedAmount": 25000,
+        "guaranteedLeverage": 0,
+        "contingentAmount": 175000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 200000,
+        "targetMaxAmount": 500000
+      },
+      {
+        "month": "2027-09",
+        "forecastAmount": 650000,
+        "guaranteedAmount": 25000,
+        "guaranteedLeverage": 0,
+        "contingentAmount": 150000,
+        "contingentLeverage": 50000,
+        "targetMinAmount": 150000,
+        "targetMaxAmount": 400000
+      },
+      {
+        "month": "2027-10",
+        "forecastAmount": 600000,
+        "guaranteedAmount": 25000,
+        "guaranteedLeverage": 0,
+        "contingentAmount": 100000,
+        "contingentLeverage": 25000,
+        "targetMinAmount": 100000,
+        "targetMaxAmount": 350000
+      },
+      {
+        "month": "2027-11",
+        "forecastAmount": 550000,
+        "guaranteedAmount": 0,
+        "guaranteedLeverage": 0,
+        "contingentAmount": 75000,
+        "contingentLeverage": 25000,
+        "targetMinAmount": 50000,
+        "targetMaxAmount": 300000
+      },
+      {
+        "month": "2027-12",
+        "forecastAmount": 650000,
+        "guaranteedAmount": 0,
+        "guaranteedLeverage": 0,
+        "contingentAmount": 100000,
+        "contingentLeverage": 25000,
+        "targetMinAmount": 50000,
+        "targetMaxAmount": 300000
+      }
+    ]
+  }
+]
